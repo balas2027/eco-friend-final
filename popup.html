@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoChoice - Enhanced Sustainable Shopping</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 420px;
+        min-height: 600px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+      }
+
+      .container {
+        background: white;
+        margin: 0;
+        min-height: 600px;
+        position: relative;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #2d5a27, #4a7c59);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      .header h1 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .header p {
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      .ai-badge-header {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      /* Product Display Section */
+      .product-display {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        border: 2px solid #e5e7eb;
+      }
+
+      .product-header {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .product-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid #ddd;
+        background: #f0f0f0;
+      }
+
+      .product-info {
+        flex: 1;
+      }
+
+      .product-title {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+        margin-bottom: 6px;
+        color: #333;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .product-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .product-price {
+        background: #22c55e;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .product-brand {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .product-rating {
+        background: #fbbf24;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .product-category {
+        background: #8b5cf6;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 500;
+        text-transform: capitalize;
+      }
+
+      /* Status Card */
+      .status-card {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+        border-left: 4px solid #ddd;
+        position: relative;
+      }
+
+      .status-card.eco-friendly {
+        border-left-color: #22c55e;
+        background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      }
+
+      .status-card.moderate {
+        border-left-color: #f59e0b;
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      }
+
+      .status-card.not-eco-friendly {
+        border-left-color: #ef4444;
+        background: linear-gradient(135deg, #fef2f2, #fecaca);
+      }
+
+      .rating-emoji {
+        font-size: 48px;
+        margin-bottom: 10px;
+      }
+
+      .rating-text {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .rating-description {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.4;
+      }
+
+      .ai-badge {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-weight: 600;
+      }
+
+      .confidence-score {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(0, 0, 0, 0.1);
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      /* Alternatives Section */
+      .alternatives-section {
+        margin-bottom: 20px;
+      }
+
+      .alternatives-section h3 {
+        font-size: 16px;
+        margin-bottom: 15px;
+        color: #2d5a27;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .alternatives-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .alternative-item {
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 14px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .alternative-item:hover {
+        border-color: #22c55e;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .alternative-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: #22c55e;
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+      }
+
+      .alternative-item:hover::before {
+        transform: scaleY(1);
+      }
+
+      .alternative-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 8px;
+      }
+
+      .alternative-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: #333;
+        line-height: 1.3;
+        flex: 1;
+        margin-right: 8px;
+      }
+
+      .alternative-link {
+        font-size: 12px;
+        color: #22c55e;
+        text-decoration: none;
+        font-weight: 600;
+        background: #f0fdf4;
+        padding: 4px 8px;
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+
+      .alternative-link:hover {
+        background: #22c55e;
+        color: white;
+      }
+
+      .alternative-details {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .alternative-benefit {
+        font-size: 12px;
+        color: #22c55e;
+        font-weight: 500;
+        background: #f0fdf4;
+        padding: 4px 8px;
+        border-radius: 6px;
+        display: inline-block;
+      }
+
+      .alternative-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .feature-tag {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 2px 6px;
+        border-radius: 8px;
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      .alternative-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #f1f5f9;
+      }
+
+      .price-range {
+        font-size: 11px;
+        color: #666;
+        font-weight: 500;
+      }
+
+      .sustainability-improvement {
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      .improvement-high {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .improvement-medium {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .improvement-low {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+
+      /* Detailed Analysis */
+      .detailed-analysis {
+        margin-top: 20px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .detailed-analysis h3 {
+        color: #2d5a27;
+        font-size: 16px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .analysis-section {
+        margin-bottom: 12px;
+        padding: 12px;
+        background: white;
+        border-radius: 8px;
+        border-left: 3px solid #22c55e;
+      }
+
+      .analysis-section h4 {
+        font-size: 13px;
+        color: #2d5a27;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .analysis-section p {
+        font-size: 12px;
+        color: #666;
+        margin: 4px 0;
+        line-height: 1.4;
+      }
+
+      .key-factors {
+        list-style: none;
+        padding: 0;
+      }
+
+      .key-factors li {
+        font-size: 12px;
+        color: #555;
+        margin: 4px 0;
+        padding: 6px 8px;
+        background: white;
+        border-radius: 6px;
+        border-left: 3px solid #22c55e;
+        line-height: 1.3;
+      }
+
+      .sustainability-scores {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .score-item {
+        background: white;
+        padding: 8px;
+        border-radius: 6px;
+        text-align: center;
+      }
+
+      .score-value {
+        font-size: 16px;
+        font-weight: 600;
+        color: #22c55e;
+      }
+
+      .score-label {
+        font-size: 10px;
+        color: #666;
+        margin-top: 2px;
+      }
+
+      /* Loading and states */
+      .loading {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+      }
+
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #22c55e;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 15px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .no-product {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+      }
+
+      .no-product-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      .refresh-btn {
+        background: #22c55e;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-size: 14px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: all 0.2s;
+        font-weight: 600;
+      }
+
+      .refresh-btn:hover {
+        background: #16a34a;
+        transform: translateY(-1px);
+      }
+
+      .footer {
+        text-align: center;
+        padding: 16px;
+        background: #f8f9fa;
+        border-top: 1px solid #e5e7eb;
+        font-size: 10px;
+        color: #666;
+        line-height: 1.4;
+      }
+
+      .timestamp {
+        font-size: 11px;
+        color: #999;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="ai-badge-header">AI-Powered</div>
+        <h1>🌱 EcoChoice</h1>
+        <p>Enhanced Sustainable Shopping Assistant • SDG 12</p>
+      </div>
+
+      <div class="content">
+        <div id="loading" class="loading">
+          <div class="loading-spinner"></div>
+          <p>Analyzing product with AI...</p>
+          <small>Extracting images, prices, and sustainability data</small>
+        </div>
+
+        <div id="no-product" class="no-product" style="display: none">
+          <div class="no-product-icon">🔍</div>
+          <h3>No Product Detected</h3>
+          <p>
+            Navigate to an Amazon or Flipkart product page to see comprehensive
+            sustainability analysis with AI-powered alternatives.
+          </p>
+          <button class="refresh-btn" id="refresh-btn">Refresh Analysis</button>
+        </div>
+
+        <div id="analysis-result" style="display: none">
+          <!-- Product Display -->
+          <div class="product-display">
+            <div class="product-header">
+              <img
+                id="product-image"
+                class="product-image"
+                src=""
+                alt="Product Image"
+              />
+              <div class="product-info">
+                <div id="product-title-display" class="product-title"></div>
+                <div class="product-meta">
+                  <span
+                    id="product-price-display"
+                    class="product-price"
+                    style="display: none"
+                  ></span>
+                  <span
+                    id="product-brand-display"
+                    class="product-brand"
+                    style="display: none"
+                  ></span>
+                  <span
+                    id="product-rating-display"
+                    class="product-rating"
+                    style="display: none"
+                  ></span>
+                  <span
+                    id="product-category-display"
+                    class="product-category"
+                    style="display: none"
+                  ></span>
+                </div>
+              </div>
+            </div>
+            <div id="timestamp" class="timestamp"></div>
+          </div>
+
+          <!-- Sustainability Status -->
+          <div id="status-card" class="status-card">
+            <div
+              id="confidence-score"
+              class="confidence-score"
+              style="display: none"
+            ></div>
+            <div id="rating-emoji" class="rating-emoji"></div>
+            <div id="rating-text" class="rating-text"></div>
+            <div id="rating-description" class="rating-description"></div>
+          </div>
+
+          <!-- Enhanced Alternatives -->
+          <div class="alternatives-section">
+            <h3>🌿 AI-Curated Sustainable Alternatives</h3>
+            <div id="alternatives-list" class="alternatives-list"></div>
+          </div>
+
+          <!-- Detailed AI Analysis -->
+          <div
+            id="detailed-analysis"
+            class="detailed-analysis"
+            style="display: none"
+          >
+            <h3>🔬 Comprehensive AI Analysis</h3>
+            <div id="analysis-content"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Supporting UN SDG 12: Responsible Consumption and Production<br />
+        <strong>🤖 Enhanced with Gemini AI</strong> for precise sustainability
+        insights
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

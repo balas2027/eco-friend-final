@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoChoice Settings</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #2d5a27, #4a7c59);
+        color: white;
+        padding: 30px;
+        text-align: center;
+        position: relative;
+      }
+
+      .header h1 {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .header p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .version-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 6px 12px;
+        border-radius: 16px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .content {
+        padding: 40px;
+      }
+
+      .settings-section {
+        margin-bottom: 40px;
+        padding: 24px;
+        border: 2px solid #f1f5f9;
+        border-radius: 12px;
+        transition: border-color 0.3s ease;
+      }
+
+      .settings-section:hover {
+        border-color: #22c55e;
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2d5a27;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-description {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+
+      .setting-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .setting-item:last-child {
+        border-bottom: none;
+      }
+
+      .setting-info {
+        flex: 1;
+      }
+
+      .setting-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 4px;
+      }
+
+      .setting-desc {
+        color: #666;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .setting-control {
+        margin-left: 20px;
+      }
+
+      /* Toggle Switch */
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+      }
+
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: #22c55e;
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      /* Select Dropdown */
+      .setting-select {
+        padding: 8px 12px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        background: white;
+        font-size: 14px;
+        min-width: 150px;
+        cursor: pointer;
+        transition: border-color 0.3s ease;
+      }
+
+      .setting-select:focus {
+        outline: none;
+        border-color: #22c55e;
+      }
+
+      /* Number Input */
+      .setting-number {
+        padding: 8px 12px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        background: white;
+        font-size: 14px;
+        width: 100px;
+        text-align: center;
+        transition: border-color 0.3s ease;
+      }
+
+      .setting-number:focus {
+        outline: none;
+        border-color: #22c55e;
+      }
+
+      /* Button Styles */
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: #22c55e;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #16a34a;
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: #f1f5f9;
+        color: #475569;
+      }
+
+      .btn-secondary:hover {
+        background: #e2e8f0;
+      }
+
+      .btn-danger {
+        background: #ef4444;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background: #dc2626;
+      }
+
+      .actions {
+        text-align: center;
+        padding: 30px;
+        border-top: 1px solid #f1f5f9;
+      }
+
+      .actions .btn {
+        margin: 0 10px;
+      }
+
+      /* Status Messages */
+      .status-message {
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        display: none;
+      }
+
+      .status-success {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+
+      .status-error {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+
+      /* Advanced Section */
+      .advanced-section {
+        background: #f8f9fa;
+        border: 2px solid #e5e7eb;
+      }
+
+      .advanced-warning {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* API Status Indicator */
+      .api-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ef4444;
+      }
+
+      .status-dot.active {
+        background: #22c55e;
+      }
+
+      .status-dot.testing {
+        background: #f59e0b;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .container {
+          margin: 10px;
+          border-radius: 8px;
+        }
+
+        .content {
+          padding: 20px;
+        }
+
+        .setting-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .setting-control {
+          margin-left: 0;
+          align-self: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="version-badge">v2.1.0</div>
+        <h1>EcoChoice Settings</h1>
+        <p>Configure your sustainable shopping experience</p>
+      </div>
+
+      <div class="content">
+        <div id="status-message" class="status-message"></div>
+
+        <!-- Analysis Settings -->
+        <div class="settings-section">
+          <div class="section-title">
+            <span>🔬</span>
+            Analysis Preferences
+          </div>
+          <div class="section-description">
+            Customize how EcoChoice analyzes products and displays
+            sustainability information.
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Enable AI Analysis</div>
+              <div class="setting-desc">
+                Use advanced AI (Gemini) for detailed sustainability analysis
+              </div>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="enableAI" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Analysis Confidence Threshold</div>
+              <div class="setting-desc">
+                Minimum confidence level required to show sustainability ratings
+              </div>
+            </div>
+            <div class="setting-control">
+              <select id="confidenceThreshold" class="setting-select">
+                <option value="50">50% - Permissive</option>
+                <option value="60" selected>60% - Balanced</option>
+                <option value="70">70% - Conservative</option>
+                <option value="80">80% - Strict</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Show Page Indicators</div>
+              <div class="setting-desc">
+                Display sustainability badges directly on product pages
+              </div>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="showIndicators" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Auto-analyze Products</div>
+              <div class="setting-desc">
+                Automatically analyze products when visiting product pages
+              </div>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="autoAnalyze" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alternative Suggestions -->
+        <div class="settings-section">
+          <div class="section-title">
+            <span>🌿</span>
+            Alternative Suggestions
+          </div>
+          <div class="section-description">
+            Control how sustainable alternatives are generated and displayed.
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Number of Alternatives</div>
+              <div class="setting-desc">
+                How many sustainable alternatives to show
+              </div>
+            </div>
+            <div class="setting-control">
+              <input
+                type="number"
+                id="numAlternatives"
+                class="setting-number"
+                min="2"
+                max="8"
+                value="4"
+              />
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Preferred Region</div>
+              <div class="setting-desc">
+                Primary region for alternative product suggestions
+              </div>
+            </div>
+            <div class="setting-control">
+              <select id="preferredRegion" class="setting-select">
+                <option value="IN" selected>India</option>
+                <option value="US">United States</option>
+                <option value="UK">United Kingdom</option>
+                <option value="DE">Germany</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Include Price Comparisons</div>
+              <div class="setting-desc">
+                Show estimated price ranges for alternative products
+              </div>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="includePrices" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data & Privacy -->
+        <div class="settings-section">
+          <div class="section-title">
+            <span>🛡️</span>
+            Data & Privacy
+          </div>
+          <div class="section-description">
+            Manage your data preferences and privacy settings.
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Store Analysis History</div>
+              <div class="setting-desc">
+                Keep a local history of analyzed products (stored locally only)
+              </div>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="storeHistory" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Cache Analysis Results</div>
+              <div class="setting-desc">
+                Cache results to reduce API calls and improve performance
+              </div>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="cacheResults" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Cache Duration</div>
+              <div class="setting-desc">
+                How long to keep cached analysis results (hours)
+              </div>
+            </div>
+            <div class="setting-control">
+              <input
+                type="number"
+                id="cacheDuration"
+                class="setting-number"
+                min="1"
+                max="168"
+                value="24"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Settings -->
+        <div class="settings-section advanced-section">
+          <div class="section-title">
+            <span>⚙️</span>
+            Advanced Settings
+          </div>
+          <div class="advanced-warning">
+            <span>⚠️</span>
+            These settings are for advanced users. Changes may affect extension
+            performance.
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">API Status</div>
+              <div class="setting-desc">
+                Current status of the Gemini AI API connection
+              </div>
+            </div>
+            <div class="setting-control">
+              <div class="api-status">
+                <div id="apiStatusDot" class="status-dot"></div>
+                <span id="apiStatusText">Unknown</span>
+                <button
+                  id="testApiBtn"
+                  class="btn btn-secondary"
+                  style="margin-left: 12px; padding: 6px 12px; font-size: 12px"
+                >
+                  Test
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Debug Mode</div>
+              <div class="setting-desc">
+                Enable detailed logging for troubleshooting
+              </div>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="debugMode" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Analysis Timeout</div>
+              <div class="setting-desc">
+                Maximum time to wait for analysis results (seconds)
+              </div>
+            </div>
+            <div class="setting-control">
+              <input
+                type="number"
+                id="analysisTimeout"
+                class="setting-number"
+                min="10"
+                max="60"
+                value="30"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+        <button id="resetSettings" class="btn btn-secondary">
+          Reset to Defaults
+        </button>
+        <button id="clearData" class="btn btn-danger">Clear All Data</button>
+      </div>
+    </div>
+
+    <script>
+      class SettingsManager {
+        constructor() {
+          this.defaultSettings = {
+            enableAI: true,
+            confidenceThreshold: 60,
+            showIndicators: true,
+            autoAnalyze: true,
+            numAlternatives: 4,
+            preferredRegion: "IN",
+            includePrices: true,
+            storeHistory: true,
+            cacheResults: true,
+            cacheDuration: 24,
+            debugMode: false,
+            analysisTimeout: 30,
+          };
+
+          this.init();
+        }
+
+        async init() {
+          await this.loadSettings();
+          this.setupEventListeners();
+          await this.checkApiStatus();
+        }
+
+        async loadSettings() {
+          try {
+            const stored = await chrome.storage.sync.get(this.defaultSettings);
+
+            // Apply settings to UI
+            Object.entries(stored).forEach(([key, value]) => {
+              const element = document.getElementById(key);
+              if (element) {
+                if (element.type === "checkbox") {
+                  element.checked = value;
+                } else {
+                  element.value = value;
+                }
+              }
+            });
+          } catch (error) {
+            console.error("Failed to load settings:", error);
+            this.showStatus("Failed to load settings", "error");
+          }
+        }
+
+        setupEventListeners() {
+          document
+            .getElementById("saveSettings")
+            .addEventListener("click", () => this.saveSettings());
+          document
+            .getElementById("resetSettings")
+            .addEventListener("click", () => this.resetSettings());
+          document
+            .getElementById("clearData")
+            .addEventListener("click", () => this.clearAllData());
+          document
+            .getElementById("testApiBtn")
+            .addEventListener("click", () => this.testApi());
+
+          // Auto-save on certain changes
+          const autoSaveElements = [
+            "enableAI",
+            "showIndicators",
+            "autoAnalyze",
+          ];
+          autoSaveElements.forEach((id) => {
+            const element = document.getElementById(id);
+            if (element) {
+              element.addEventListener("change", () => this.saveSettings());
+            }
+          });
+        }
+
+        async saveSettings() {
+          try {
+            const settings = {};
+
+            Object.keys(this.defaultSettings).forEach((key) => {
+              const element = document.getElementById(key);
+              if (element) {
+                if (element.type === "checkbox") {
+                  settings[key] = element.checked;
+                } else if (element.type === "number") {
+                  settings[key] = parseInt(element.value);
+                } else {
+                  settings[key] = element.value;
+                }
+              }
+            });
+
+            await chrome.storage.sync.set(settings);
+            this.showStatus("Settings saved successfully!", "success");
+
+            // Notify content scripts about setting changes
+            try {
+              const [tab] = await chrome.tabs.query({
+                active: true,
+                currentWindow: true,
+              });
+              if (tab) {
+                chrome.tabs.sendMessage(tab.id, {
+                  action: "settingsUpdated",
+                  settings,
+                });
+              }
+            } catch (error) {
+              // Ignore if no active tab or content script
+            }
+          } catch (error) {
+            console.error("Failed to save settings:", error);
+            this.showStatus("Failed to save settings", "error");
+          }
+        }
+
+        async resetSettings() {
+          if (
+            !confirm("Reset all settings to defaults? This cannot be undone.")
+          ) {
+            return;
+          }
+
+          try {
+            await chrome.storage.sync.set(this.defaultSettings);
+            await this.loadSettings();
+            this.showStatus("Settings reset to defaults", "success");
+          } catch (error) {
+            console.error("Failed to reset settings:", error);
+            this.showStatus("Failed to reset settings", "error");
+          }
+        }
+
+        async clearAllData() {
+          if (
+            !confirm(
+              "Clear all EcoChoice data including analysis history and cache? This cannot be undone."
+            )
+          ) {
+            return;
+          }
+
+          try {
+            await chrome.storage.local.clear();
+            await chrome.storage.sync.clear();
+            await chrome.storage.sync.set(this.defaultSettings);
+            await this.loadSettings();
+            this.showStatus("All data cleared and settings reset", "success");
+          } catch (error) {
+            console.error("Failed to clear data:", error);
+            this.showStatus("Failed to clear data", "error");
+          }
+        }
+
+        async checkApiStatus() {
+          const statusDot = document.getElementById("apiStatusDot");
+          const statusText = document.getElementById("apiStatusText");
+
+          try {
+            // Try to get last known API status
+            const { lastApiCheck } = await chrome.storage.local.get([
+              "lastApiCheck",
+            ]);
+
+            if (lastApiCheck && Date.now() - lastApiCheck.timestamp < 300000) {
+              // 5 minutes
+              statusDot.className = `status-dot ${
+                lastApiCheck.status ? "active" : ""
+              }`;
+              statusText.textContent = lastApiCheck.status
+                ? "Connected"
+                : "Error";
+            } else {
+              statusDot.className = "status-dot";
+              statusText.textContent = "Unknown";
+            }
+          } catch (error) {
+            statusDot.className = "status-dot";
+            statusText.textContent = "Error";
+          }
+        }
+
+        async testApi() {
+          const statusDot = document.getElementById("apiStatusDot");
+          const statusText = document.getElementById("apiStatusText");
+          const testBtn = document.getElementById("testApiBtn");
+
+          statusDot.className = "status-dot testing";
+          statusText.textContent = "Testing...";
+          testBtn.disabled = true;
+          testBtn.textContent = "Testing...";
+
+          try {
+            // Send test request to background script
+            const response = await chrome.runtime.sendMessage({
+              action: "testApi",
+            });
+
+            const isSuccess = response && response.success;
+
+            statusDot.className = `status-dot ${isSuccess ? "active" : ""}`;
+            statusText.textContent = isSuccess ? "Connected" : "Failed";
+
+            // Store result
+            await chrome.storage.local.set({
+              lastApiCheck: {
+                status: isSuccess,
+                timestamp: Date.now(),
+              },
+            });
+
+            this.showStatus(
+              isSuccess
+                ? "API test successful"
+                : "API test failed - check your connection",
+              isSuccess ? "success" : "error"
+            );
+          } catch (error) {
+            console.error("API test failed:", error);
+            statusDot.className = "status-dot";
+            statusText.textContent = "Error";
+            this.showStatus("API test failed", "error");
+          } finally {
+            testBtn.disabled = false;
+            testBtn.textContent = "Test";
+          }
+        }
+
+        showStatus(message, type) {
+          const statusElement = document.getElementById("status-message");
+          statusElement.className = `status-message status-${type}`;
+          statusElement.textContent = message;
+          statusElement.style.display = "block";
+
+          // Auto-hide after 5 seconds
+          setTimeout(() => {
+            statusElement.style.display = "none";
+          }, 5000);
+        }
+      }
+
+      // Initialize settings manager when DOM is loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        new SettingsManager();
+      });
+    </script>
+  </body>
+</html>
